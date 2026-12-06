@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/api/index.ts",
     "dev:worker": "tsx watch src/worker/index.ts",
-    "build": "tsc -p tsconfig.api.json && tsc -p tsconfig.worker.json",
+    "build": "tsc -p tsconfig.shared.json && tsc -p tsconfig.api.json && tsc -p tsconfig.worker.json",
     "test": "vitest run",
     "start": "node dist/api/index.js",
     "start:worker": "node dist/worker/index.js"
