@@ -1,0 +1,23 @@
+{
+  "name": "clipforge",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=@clipforge/shared && concurrently -k -n web,api,worker \"npm run dev --workspace=@clipforge/web\" \"npm run dev --workspace=@clipforge/api\" \"npm run dev --workspace=@clipforge/worker\"",
+    "build": "npm run build --workspace=@clipforge/shared && npm run build --workspace=@clipforge/web && npm run build --workspace=@clipforge/api && npm run build --workspace=@clipforge/worker",
+    "typecheck": "npm run build --workspace=@clipforge/shared && npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspace=@clipforge/web",
+    "start": "concurrently -k -n web,api,worker \"npm run start --workspace=@clipforge/web\" \"npm run start --workspace=@clipforge/api\" \"npm run start --workspace=@clipforge/worker\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
